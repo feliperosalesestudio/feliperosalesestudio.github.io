@@ -66,6 +66,10 @@
   .card h3{color:var(--primario);margin-bottom:8px;font-size:1.1rem}
   .card p{font-size:.95rem;color:#55606c}
   #contacto{background:var(--suave)}
+  .aviso{display:none;padding:14px 16px;border-radius:4px;font-size:.95rem;line-height:1.5}
+  .aviso.ok{display:block;background:#e7f6ec;color:#14532d}
+  .aviso.err{display:block;background:#fdecec;color:#7f1d1d}
+  .aviso a{font-weight:600}
   #trabaja{background:linear-gradient(rgba(13,42,62,.68),rgba(13,42,62,.85)),url(edificios.jpg) center 30%/cover,var(--primario);color:#fff}
   #trabaja h2,#trabaja .archivo,#trabaja .archivo small{color:#fff}
   #trabaja .archivo small{opacity:.8}
@@ -150,7 +154,7 @@
         <p><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/felipe-rosales-villagr%C3%A1n-71589923a" target="_blank" rel="noopener">Felipe Rosales Villagrán</a></p>
       </div>
       <!-- El formulario envía los mensajes al correo indicado en "action" (servicio gratuito FormSubmit) -->
-      <form action="https://formsubmit.co/feliperosalesabogado@gmail.com" method="POST">
+      <form id="f-contacto" action="https://formsubmit.co/feliperosalesabogado@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Nueva solicitud de contacto - Rosales Abogados Chile">
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" style="display:none">
@@ -159,6 +163,7 @@
         <input type="tel" name="Telefono" placeholder="Teléfono">
         <textarea name="Mensaje" placeholder="Cuéntanos brevemente tu caso" required></textarea>
         <button class="btn" type="submit">Enviar solicitud</button>
+        <div class="aviso" role="status"></div>
       </form>
     </div>
   </div>
@@ -169,7 +174,7 @@
     <h2>Trabaja con nosotros</h2>
     <div class="linea"></div>
     <p class="intro">Si eres abogado, estudiante de Derecho o técnico jurídico y te interesa formar parte de Rosales Abogados Chile, envíanos tus antecedentes. Revisaremos tu postulación y te contactaremos.</p>
-    <form action="https://formsubmit.co/feliperosalesabogado@gmail.com" method="POST" enctype="multipart/form-data">
+    <form id="f-trabaja" action="https://formsubmit.co/feliperosalesabogado@gmail.com" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="_subject" value="Nueva postulación - Trabaja con nosotros - Rosales Abogados Chile">
       <input type="hidden" name="_template" value="table">
       <input type="text" name="_honey" style="display:none">
@@ -195,6 +200,7 @@
       </label>
       <textarea name="Mensaje" placeholder="Cuéntanos brevemente sobre ti (opcional)"></textarea>
       <button class="btn" type="submit">Enviar postulación</button>
+      <div class="aviso" role="status"></div>
     </form>
   </div>
 </section>
@@ -204,5 +210,33 @@
 <a class="wsp" href="https://wa.me/56934681806" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.2.6 4.4 1.7 6.3L3 29l7.2-1.9c1.8 1 3.9 1.5 5.9 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.3c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.3 1.1 1.1-4.2-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5 9.9 9.9 5.1 16 5.1S27 9.9 27 15.9 22.1 26.3 16 26.3zm6-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
+<script>
+{
+  const URL_AJAX='https://formsubmit.co/ajax/feliperosalesabogado@gmail.com';
+  const WSP='56934681806';
+  function enviar(form,fallback){
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const btn=form.querySelector('button[type=submit]'),aviso=form.querySelector('.aviso'),txt=btn.textContent;
+      btn.disabled=true;btn.textContent='Enviando...';aviso.className='aviso';
+      const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),15000);
+      try{
+        const r=await fetch(URL_AJAX,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:ctrl.signal});
+        const d=await r.json().catch(()=>({}));
+        if(!r.ok||d.success===false||d.success==='false')throw new Error(d.message||'error');
+        aviso.className='aviso ok';aviso.textContent='¡Gracias! Recibimos tu mensaje y te contactaremos a la brevedad.';form.reset();
+      }catch(err){
+        aviso.className='aviso err';aviso.innerHTML=fallback(form);
+      }finally{clearTimeout(t);btn.disabled=false;btn.textContent=txt;}
+    });
+  }
+  const v=(f,n)=>(f.querySelector('[name="'+n+'"]')||{}).value||'';
+  enviar(document.getElementById('f-contacto'),f=>{
+    const msg='Hola, soy '+v(f,'Nombre')+'. '+v(f,'Mensaje')+(v(f,'Telefono')?' Mi teléfono: '+v(f,'Telefono'):'');
+    return 'No pudimos enviar el formulario en este momento. <a href="https://wa.me/'+WSP+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Envíanos tu mensaje por WhatsApp</a> o escríbenos a <a href="mailto:feliperosalesabogado@gmail.com">feliperosalesabogado@gmail.com</a>.';
+  });
+  enviar(document.getElementById('f-trabaja'),f=>'No pudimos enviar la postulación en este momento. Envía tu currículum y concentración de notas a <a href="mailto:feliperosalesabogado@gmail.com?subject='+encodeURIComponent('Postulación - Trabaja con nosotros')+'">feliperosalesabogado@gmail.com</a>.');
+}
+</script>
 </body>
 </html>
