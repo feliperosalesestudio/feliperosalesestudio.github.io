@@ -154,10 +154,11 @@
         <p><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/felipe-rosales-villagr%C3%A1n-71589923a" target="_blank" rel="noopener">Felipe Rosales Villagrán</a></p>
       </div>
       <!-- El formulario envía los mensajes al correo indicado en "action" (servicio gratuito FormSubmit) -->
-      <form id="f-contacto" action="https://formsubmit.co/feliperosalesabogado@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Nueva solicitud de contacto - Rosales Abogados Chile">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" style="display:none">
+      <form id="f-contacto" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="602bd7d5-6de6-4a0e-9ad9-e0ec3e1d1499">
+        <input type="hidden" name="from_name" value="Web Rosales Abogados Chile">
+        <input type="hidden" name="subject" value="Nueva solicitud de contacto - Rosales Abogados Chile">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none">
         <input type="text" name="Nombre" placeholder="Nombre completo" required>
         <input type="email" name="email" placeholder="Correo electrónico" required>
         <input type="tel" name="Telefono" placeholder="Teléfono">
@@ -174,10 +175,11 @@
     <h2>Trabaja con nosotros</h2>
     <div class="linea"></div>
     <p class="intro">Si eres abogado, estudiante de Derecho o técnico jurídico y te interesa formar parte de Rosales Abogados Chile, envíanos tus antecedentes. Revisaremos tu postulación y te contactaremos.</p>
-    <form id="f-trabaja" action="https://formsubmit.co/feliperosalesabogado@gmail.com" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="Nueva postulación - Trabaja con nosotros - Rosales Abogados Chile">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none">
+    <form id="f-trabaja" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="602bd7d5-6de6-4a0e-9ad9-e0ec3e1d1499">
+        <input type="hidden" name="from_name" value="Web Rosales Abogados Chile">
+      <input type="hidden" name="subject" value="Nueva postulación - Trabaja con nosotros - Rosales Abogados Chile">
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none">
       <div class="campos">
         <input type="text" name="Nombre" placeholder="Nombre completo" required>
         <input type="email" name="email" placeholder="Correo electrónico" required>
@@ -190,15 +192,16 @@
         <option>Estudiante de Derecho</option>
         <option>Técnico jurídico</option>
       </select>
-      <label class="archivo">Currículum
-        <input type="file" name="Curriculum" accept=".pdf,.doc,.docx" required>
-        <small>PDF o Word, máximo 5 MB.</small>
-      </label>
-      <label class="archivo">Concentración de notas
-        <input type="file" name="Concentracion_de_notas" accept=".pdf,.jpg,.jpeg,.png" required>
-        <small>PDF o imagen, máximo 5 MB.</small>
-      </label>
-      <textarea name="Mensaje" placeholder="Cuéntanos brevemente sobre ti (opcional)"></textarea>
+      <div class="campos">
+        <input type="text" name="Anio_o_titulo" placeholder="Año de carrera o año de titulación">
+        <input type="text" name="Promedio_de_notas" placeholder="Promedio de notas">
+        <input type="text" name="Disponibilidad" placeholder="Disponibilidad (jornada, desde cuándo)">
+        <input type="url" name="LinkedIn" placeholder="Perfil de LinkedIn (opcional)">
+      </div>
+      <textarea name="Formacion" placeholder="Formación: universidad o instituto, cursos, diplomados, magíster" required></textarea>
+      <textarea name="Experiencia" placeholder="Experiencia laboral o práctica: dónde, cuánto tiempo y qué tareas realizabas" required></textarea>
+      <textarea name="Areas_de_interes" placeholder="¿En qué áreas te interesa trabajar? (Penal, Familia, otras) y por qué"></textarea>
+      <textarea name="Mensaje" placeholder="Algo más que quieras contarnos (opcional)"></textarea>
       <button class="btn" type="submit">Enviar postulación</button>
       <div class="aviso" role="status"></div>
     </form>
@@ -212,7 +215,7 @@
 </a>
 <script>
 {
-  const URL_AJAX='https://formsubmit.co/ajax/feliperosalesabogado@gmail.com';
+  const URL_AJAX='https://api.web3forms.com/submit';
   const WSP='56934681806';
   function enviar(form,fallback){
     form.addEventListener('submit',async e=>{
@@ -223,7 +226,7 @@
       try{
         const r=await fetch(URL_AJAX,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:ctrl.signal});
         const d=await r.json().catch(()=>({}));
-        if(!r.ok||d.success===false||d.success==='false')throw new Error(d.message||'error');
+        if(!r.ok||d.success!==true)throw new Error(d.message||'error');
         aviso.className='aviso ok';aviso.textContent='¡Gracias! Recibimos tu mensaje y te contactaremos a la brevedad.';form.reset();
       }catch(err){
         aviso.className='aviso err';aviso.innerHTML=fallback(form);
@@ -235,7 +238,7 @@
     const msg='Hola, soy '+v(f,'Nombre')+'. '+v(f,'Mensaje')+(v(f,'Telefono')?' Mi teléfono: '+v(f,'Telefono'):'');
     return 'No pudimos enviar el formulario en este momento. <a href="https://wa.me/'+WSP+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Envíanos tu mensaje por WhatsApp</a> o escríbenos a <a href="mailto:feliperosalesabogado@gmail.com">feliperosalesabogado@gmail.com</a>.';
   });
-  enviar(document.getElementById('f-trabaja'),f=>'No pudimos enviar la postulación en este momento. Envía tu currículum y concentración de notas a <a href="mailto:feliperosalesabogado@gmail.com?subject='+encodeURIComponent('Postulación - Trabaja con nosotros')+'">feliperosalesabogado@gmail.com</a>.');
+  enviar(document.getElementById('f-trabaja'),f=>'No pudimos enviar la postulación en este momento. Envía tus datos a <a href="mailto:feliperosalesabogado@gmail.com?subject='+encodeURIComponent('Postulación - Trabaja con nosotros')+'">feliperosalesabogado@gmail.com</a>.');
 }
 </script>
 </body>
