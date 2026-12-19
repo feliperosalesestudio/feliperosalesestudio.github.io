@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Tarifario de honorarios | Rosales Abogados Chile</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Colores institucionales: cambia estos dos valores */
+  :root{--primario:#0d2a3e;--acento:#ff5557;--texto:#0d2a3e;--suave:#ececec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Montserrat,system-ui,sans-serif;color:var(--texto);line-height:1.6;background:#fff}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{background:var(--primario);color:#fff;position:sticky;top:0;z-index:10}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+  .logo{display:flex;align-items:stretch;gap:10px;text-decoration:none;line-height:1}
+  .logo i{width:4px;background:var(--acento)}
+  .logo div{display:flex;flex-direction:column;justify-content:center}
+  .logo{--B:1.35rem}
+  .logo small{font-weight:300;font-size:calc(var(--B)*.46);margin-top:4px;display:flex;justify-content:space-between;padding:0 calc(var(--B)*.0314) 0 calc(var(--B)*.1117)}
+  .logo b{font-weight:400;font-size:var(--B);letter-spacing:.06em;margin-right:-.06em}
+  .marca{display:inline-flex;gap:22px;align-items:stretch;text-align:left}
+  .marca i{width:7px;background:var(--acento)}
+  .marca{--B:clamp(2.6rem,8vw,5rem)}
+  .marca small{display:flex;justify-content:space-between;margin-top:8px;font-weight:300;font-size:calc(var(--B)*.3);padding:0 calc(var(--B)*.0368) 0 calc(var(--B)*.1125)}
+  .marca strong{display:block;font-weight:400;font-size:var(--B);letter-spacing:.06em;margin-right:-.06em;line-height:1.05}
+  nav a{margin-left:24px;text-decoration:none;font-size:.95rem;opacity:.9}
+  nav a:hover{opacity:1;color:var(--acento)}
+  .hero{background:linear-gradient(rgba(13,42,62,.45),rgba(13,42,62,.8)),url(valparaiso-noche.jpg) center/cover,var(--primario);color:#fff;padding:110px 0 100px;text-align:center}
+  .hero h1{margin:0}
+  .hero p{max-width:620px;margin:18px auto 34px;font-size:1.15rem;opacity:.9}
+  .linea{width:60px;height:3px;background:var(--acento);margin:18px auto 0}
+  .btn{display:inline-block;padding:14px 28px;border-radius:4px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-size:1rem}
+  .btn-acento{background:var(--acento);color:#fff}
+  .btn-borde{border:2px solid #fff;color:#fff;margin-left:12px}
+  section{padding:80px 0}
+  h2{font-size:1.9rem;letter-spacing:.04em;text-align:center;color:var(--primario);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:44px}
+  .card{border:1px solid #dcdcdc;border-top:3px solid var(--acento);padding:28px;border-radius:4px;background:#fff}
+  .card h3{color:var(--primario);margin-bottom:8px;font-size:1.1rem}
+  .card p{font-size:.95rem;color:#55606c}
+  #contacto{background:var(--suave)}
+  #trabaja .wrap{max-width:760px}
+  #trabaja .intro{text-align:justify;margin:36px 0 24px}
+  .campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .archivo{display:grid;gap:6px;font-size:.95rem;font-weight:500}
+  .archivo input{background:#fff;padding:10px}
+  .archivo small{font-weight:400;color:#55606c}
+  @media(max-width:720px){.campos{grid-template-columns:1fr}}
+  .sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:center;margin-top:44px}
+  .foto{aspect-ratio:4/5;border-radius:4px;background:var(--suave) url(foto-felipe.jpg) center top/cover;border-left:6px solid var(--acento)}
+  .sobre p{margin-bottom:14px;font-size:1.05rem}
+  .sobre p,.card p{text-align:justify}
+  @media(max-width:720px){.sobre{grid-template-columns:1fr}.foto{max-width:340px}}
+  .contacto{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;margin-top:44px}
+  .datos p{margin-bottom:14px}
+  .datos strong{display:block;color:var(--primario)}
+  form{display:grid;gap:14px}
+  input,textarea,select{width:100%;padding:13px 14px;border:1px solid #c9c9c9;border-radius:4px;font:inherit;background:#fff}
+  textarea{min-height:130px;resize:vertical}
+  form .btn{background:var(--primario);color:#fff;justify-self:start}
+  footer{background:var(--primario);color:#fff;text-align:center;padding:26px;font-size:.9rem;opacity:.95}
+  .wsp{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
+  .wsp svg{width:32px;height:32px;fill:#fff}
+  @media(max-width:720px){nav{display:none}.contacto{grid-template-columns:1fr}.btn-borde{margin:12px 0 0}}
+</style>
+<style>
+  main{padding:64px 0 80px}
+  main h1{font-size:2rem;text-align:center;font-weight:500;letter-spacing:.03em}
+  .sub{text-align:center;color:#55606c;margin:6px 0 0}
+  main h2{text-align:left;font-size:1.25rem;margin:48px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--acento);letter-spacing:.06em}
+  main p,main li{text-align:justify}
+  .lead{margin:32px 0 0;font-size:1.05rem}
+  main ul{margin:0 0 0 20px}main li{margin-bottom:8px}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th{background:var(--primario);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+  td{padding:10px 12px;border-bottom:1px solid #dcdcdc;vertical-align:top}
+  tbody tr:nth-child(even){background:#f6f6f6}
+  .n{text-align:right;white-space:nowrap}
+  .nota{font-size:.9rem;color:#55606c;font-style:italic;margin-top:10px}
+  .acciones{text-align:center;margin-top:36px}
+  @media(max-width:720px){table{font-size:.85rem}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/"><i></i><div><b>ROSALES</b><small><span>A</span><span>b</span><span>o</span><span>g</span><span>a</span><span>d</span><span>o</span><span>s</span></small></div></a>
+    <nav><a href="/">Volver al sitio</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Tarifario de honorarios</h1>
+    <p class="sub">Vigencia 2027 · Valores en UF (UF de referencia: $41.574)</p>
+    <p class="lead">La primera consulta tiene un valor de $60.000 y se descuenta del honorario si el cliente decide contratar. Los servicios sobre 10 UF pueden pagarse en cuotas mensuales sin interés.</p>
+
+    <h2>CRITERIOS</h2>
+    <ul>
+      <li><em>Moneda.</em> Los honorarios se fijan en UF y se muestran en pesos redondeados según el valor de la UF de referencia.</li>
+      <li><em>Valores "desde".</em> Cada precio corresponde a un caso de complejidad normal. Casos con varios imputados, muchas audiencias o prueba pericial compleja se cotizan sobre este valor.</li>
+      <li><em>Gastos no incluidos.</em> Peritos, receptores, notarías, copias y traslados fuera de la ciudad se cobran aparte, al costo.</li>
+    </ul>
+
+    <h2>ÁREA PENAL</h2>
+    <div class="scroll"><table><thead><tr><th>Servicio</th><th class="n">UF</th><th class="n">Aprox. en pesos</th><th>Qué incluye</th></tr></thead><tbody><tr><td>Consulta inicial</td><td class="n">1,5</td><td class="n">$60.000</td><td>45 minutos, revisión de antecedentes. Abonable si contrata</td></tr><tr><td>Consulta urgente (fin de semana o noche)</td><td class="n">3</td><td class="n">$125.000</td><td>Atención el mismo día. Abonable si contrata</td></tr><tr><td>Control de detención y formalización</td><td class="n">8</td><td class="n">$330.000</td><td>Audiencia, discusión de cautelares y plazo de investigación. Se abona a la defensa completa</td></tr><tr><td>Apelación o revisión de prisión preventiva</td><td class="n">6</td><td class="n">$250.000</td><td>Escrito y alegato ante Corte o tribunal</td></tr><tr><td>Comparecencia a audiencia independiente</td><td class="n">4</td><td class="n">$165.000</td><td>Una audiencia, para clientes sin defensa contratada</td></tr><tr><td>Procedimiento simplificado o monitorio</td><td class="n">15</td><td class="n">$625.000</td><td>Delitos de menor pena, hasta sentencia</td></tr><tr><td>Manejo en estado de ebriedad</td><td class="n">20</td><td class="n">$830.000</td><td>Defensa hasta salida alternativa o sentencia</td></tr><tr><td>Salida alternativa (suspensión condicional o acuerdo reparatorio)</td><td class="n">18</td><td class="n">$750.000</td><td>Negociación con fiscalía y audiencia</td></tr><tr><td>Procedimiento abreviado</td><td class="n">35</td><td class="n">$1.455.000</td><td>Investigación, negociación de pena y audiencia</td></tr><tr><td>Defensa completa hasta juicio oral</td><td class="n">90</td><td class="n">$3.740.000</td><td>Todas las etapas, desde formalización hasta sentencia</td></tr><tr><td>Recurso de nulidad</td><td class="n">30</td><td class="n">$1.250.000</td><td>Redacción y alegato. Se cobra aparte</td></tr><tr><td>Querella (víctima), hasta formalización</td><td class="n">20</td><td class="n">$830.000</td><td>Redacción, diligencias y audiencias iniciales</td></tr><tr><td>Querella (víctima), hasta juicio oral</td><td class="n">70</td><td class="n">$2.910.000</td><td>Representación completa de la víctima</td></tr></tbody></table></div>
+    <p class="nota">Casos de alta complejidad (delitos de la Ley 20.000, delitos económicos, varios imputados) se cotizan desde 130 UF.</p>
+
+    <h2>ÁREA FAMILIA</h2>
+    <div class="scroll"><table><thead><tr><th>Servicio</th><th class="n">UF</th><th class="n">Aprox. en pesos</th><th>Qué incluye</th></tr></thead><tbody><tr><td>Consulta inicial</td><td class="n">1,5</td><td class="n">$60.000</td><td>45 minutos. Abonable si contrata</td></tr><tr><td>Mediación (acompañamiento)</td><td class="n">4</td><td class="n">$165.000</td><td>Preparación y asistencia a sesiones de mediación obligatoria</td></tr><tr><td>Demanda de alimentos</td><td class="n">15</td><td class="n">$625.000</td><td>Mediación, demanda, audiencias preparatoria y de juicio</td></tr><tr><td>Defensa del demandado en alimentos</td><td class="n">15</td><td class="n">$625.000</td><td>Contestación y audiencias</td></tr><tr><td>Aumento, rebaja o cese de alimentos</td><td class="n">14</td><td class="n">$580.000</td><td>Demanda o contestación y audiencias</td></tr><tr><td>Cobro de deuda de alimentos</td><td class="n">8</td><td class="n">$330.000</td><td>Liquidación, apremios, retención y Registro de Deudores</td></tr><tr><td>Relación directa y regular (visitas)</td><td class="n">18</td><td class="n">$750.000</td><td>Demanda o defensa hasta sentencia</td></tr><tr><td>Cuidado personal</td><td class="n">30</td><td class="n">$1.250.000</td><td>Demanda o defensa, incluye relación directa y regular</td></tr><tr><td>Autorización de salida del país</td><td class="n">12</td><td class="n">$500.000</td><td>Demanda hasta sentencia</td></tr><tr><td>VIF: medidas de protección urgentes</td><td class="n">8</td><td class="n">$330.000</td><td>Denuncia y audiencia de medidas cautelares</td></tr><tr><td>VIF: causa completa en familia</td><td class="n">20</td><td class="n">$830.000</td><td>Denuncia o defensa hasta sentencia</td></tr><tr><td>Divorcio de mutuo acuerdo</td><td class="n">15</td><td class="n">$625.000</td><td>Acuerdo completo, demanda y audiencias</td></tr><tr><td>Divorcio unilateral</td><td class="n">40</td><td class="n">$1.665.000</td><td>Demanda o defensa hasta sentencia</td></tr><tr><td>Compensación económica</td><td class="n">+15</td><td class="n">+$625.000</td><td>Se suma al divorcio</td></tr></tbody></table></div>
+    <p class="nota">Si la VIF constituye delito (maltrato habitual, lesiones graves) pasa a sede penal y se cobra según el área penal. Los peritajes psicológicos o sociales no están incluidos.</p>
+
+    <h2>FORMAS DE PAGO Y CUOTAS</h2>
+    <p style="margin-bottom:12px">Todo servicio sobre 10 UF se puede pagar en cuotas mensuales sin interés, con un pie al contratar.</p>
+    <div class="scroll"><table><thead><tr><th>Monto del servicio</th><th>Pie</th><th>Cuotas sin interés</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Hasta 10 UF</td><td>100% al contratar</td><td>Sin cuotas</td><td>Control de detención: $330.000 al contratar</td></tr><tr><td>De 10 a 30 UF</td><td>40%</td><td>Hasta 3</td><td>Divorcio de mutuo acuerdo: pie $250.000 y 3 cuotas de $125.000</td></tr><tr><td>De 30 a 60 UF</td><td>30%</td><td>Hasta 6</td><td>Divorcio unilateral: pie $500.000 y 6 cuotas de $195.000</td></tr><tr><td>Más de 60 UF</td><td>30%</td><td>Hasta 10</td><td>Defensa completa: pie $1.120.000 y 10 cuotas de $262.000</td></tr></tbody></table></div>
+
+    <h2>CONDICIONES</h2>
+    <ul>
+      <li><em>Contrato escrito.</em> Cada servicio se formaliza con un contrato que fija las etapas cubiertas, el monto y las cuotas. Si la causa termina antes por acuerdo u otro medio, se mantiene el mismo honorario y la misma forma de pago.</li>
+      <li><em>Impuestos.</em> Los valores indicados son finales para personas naturales. Para empresas se emite boleta de honorarios con la retención que corresponda.</li>
+    </ul>
+
+    <div class="acciones">
+      <a class="btn btn-acento" href="tarifario-rosales-abogados-chile.pdf" download>Descargar en PDF</a>
+      <a class="btn" style="background:var(--primario);color:#fff;margin-left:8px" href="https://wa.me/56934681806" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</main>
+<footer>© 2026 Rosales Abogados Chile · WhatsApp +56 9 3468 1806 · feliperosalesabogado@gmail.com</footer>
+</body>
+</html>
