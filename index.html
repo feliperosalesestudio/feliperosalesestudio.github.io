@@ -62,6 +62,13 @@
   .card h3{color:var(--primario);margin-bottom:8px;font-size:1.1rem}
   .card p{font-size:.95rem;color:#55606c}
   #contacto{background:var(--suave)}
+  #trabaja .wrap{max-width:760px}
+  #trabaja .intro{text-align:justify;margin:36px 0 24px}
+  .campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .archivo{display:grid;gap:6px;font-size:.95rem;font-weight:500}
+  .archivo input{background:#fff;padding:10px}
+  .archivo small{font-weight:400;color:#55606c}
+  @media(max-width:720px){.campos{grid-template-columns:1fr}}
   .sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:center;margin-top:44px}
   .foto{aspect-ratio:4/5;border-radius:4px;background:var(--suave) url(foto-felipe.jpg) center top/cover;border-left:6px solid var(--acento)}
   .sobre p{margin-bottom:14px;font-size:1.05rem}
@@ -71,7 +78,7 @@
   .datos p{margin-bottom:14px}
   .datos strong{display:block;color:var(--primario)}
   form{display:grid;gap:14px}
-  input,textarea{width:100%;padding:13px 14px;border:1px solid #c9c9c9;border-radius:4px;font:inherit;background:#fff}
+  input,textarea,select{width:100%;padding:13px 14px;border:1px solid #c9c9c9;border-radius:4px;font:inherit;background:#fff}
   textarea{min-height:130px;resize:vertical}
   form .btn{background:var(--primario);color:#fff;justify-self:start}
   footer{background:var(--primario);color:#fff;text-align:center;padding:26px;font-size:.9rem;opacity:.95}
@@ -84,7 +91,7 @@
 <header>
   <div class="wrap">
     <a class="logo" href="#"><i></i><div><b>ROSALES</b><small><span>A</span><span>b</span><span>o</span><span>g</span><span>a</span><span>d</span><span>o</span><span>s</span></small></div></a>
-    <nav><a href="#areas">Áreas de práctica</a><a href="#sobre">Quién soy</a><a href="#contacto">Contacto</a></nav>
+    <nav><a href="#areas">Áreas de práctica</a><a href="#sobre">Quién soy</a><a href="#contacto">Contacto</a><a href="#trabaja">Trabaja con nosotros</a></nav>
   </div>
 </header>
 
@@ -147,6 +154,41 @@
         <button class="btn" type="submit">Enviar solicitud</button>
       </form>
     </div>
+  </div>
+</section>
+
+<section id="trabaja">
+  <div class="wrap">
+    <h2>Trabaja con nosotros</h2>
+    <div class="linea"></div>
+    <p class="intro">Si eres abogado, estudiante de Derecho o técnico jurídico y te interesa formar parte de Rosales Abogados Chile, envíanos tus antecedentes. Revisaremos tu postulación y te contactaremos.</p>
+    <form action="https://formsubmit.co/feliperosalesabogado@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Nueva postulación - Trabaja con nosotros - Rosales Abogados Chile">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+      <div class="campos">
+        <input type="text" name="Nombre" placeholder="Nombre completo" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="tel" name="Telefono" placeholder="Teléfono" required>
+        <input type="text" name="Universidad" placeholder="Universidad o institución">
+      </div>
+      <select name="Perfil" required>
+        <option value="" disabled selected>¿Cuál es tu perfil?</option>
+        <option>Abogado</option>
+        <option>Estudiante de Derecho</option>
+        <option>Técnico jurídico</option>
+      </select>
+      <label class="archivo">Currículum
+        <input type="file" name="Curriculum" accept=".pdf,.doc,.docx" required>
+        <small>PDF o Word, máximo 5 MB.</small>
+      </label>
+      <label class="archivo">Concentración de notas
+        <input type="file" name="Concentracion_de_notas" accept=".pdf,.jpg,.jpeg,.png" required>
+        <small>PDF o imagen, máximo 5 MB.</small>
+      </label>
+      <textarea name="Mensaje" placeholder="Cuéntanos brevemente sobre ti (opcional)"></textarea>
+      <button class="btn" type="submit">Enviar postulación</button>
+    </form>
   </div>
 </section>
 
