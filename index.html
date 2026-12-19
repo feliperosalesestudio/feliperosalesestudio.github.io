@@ -75,6 +75,7 @@
   #trabaja .archivo small{opacity:.8}
   #trabaja form .btn{background:var(--acento)}
   #trabaja .wrap{max-width:760px}
+  #f-trabaja[hidden],#abrir-trabaja[hidden]{display:none}
   #trabaja .intro{text-align:justify;margin:36px 0 24px}
   .campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
   .archivo{display:grid;gap:6px;font-size:.95rem;font-weight:500}
@@ -175,7 +176,8 @@
     <h2>Trabaja con nosotros</h2>
     <div class="linea"></div>
     <p class="intro">Si eres abogado, estudiante de Derecho o técnico jurídico y te interesa formar parte de Rosales Abogados Chile, envíanos tus antecedentes. Revisaremos tu postulación y te contactaremos.</p>
-    <form id="f-trabaja" action="https://api.web3forms.com/submit" method="POST">
+    <button type="button" id="abrir-trabaja" class="btn btn-acento" aria-expanded="false" aria-controls="f-trabaja">Postular</button>
+    <form id="f-trabaja" action="https://api.web3forms.com/submit" method="POST" hidden>
         <input type="hidden" name="access_key" value="602bd7d5-6de6-4a0e-9ad9-e0ec3e1d1499">
         <input type="hidden" name="from_name" value="Web Rosales Abogados Chile">
       <input type="hidden" name="subject" value="Nueva postulación - Trabaja con nosotros - Rosales Abogados Chile">
@@ -238,6 +240,7 @@
     const msg='Hola, soy '+v(f,'Nombre')+'. '+v(f,'Mensaje')+(v(f,'Telefono')?' Mi teléfono: '+v(f,'Telefono'):'');
     return 'No pudimos enviar el formulario en este momento. <a href="https://wa.me/'+WSP+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Envíanos tu mensaje por WhatsApp</a> o escríbenos a <a href="mailto:feliperosalesabogado@gmail.com">feliperosalesabogado@gmail.com</a>.';
   });
+  document.getElementById('abrir-trabaja').addEventListener('click',function(){const f=document.getElementById('f-trabaja');f.hidden=false;this.hidden=true;this.setAttribute('aria-expanded','true');f.querySelector('input[name=Nombre]').focus();});
   enviar(document.getElementById('f-trabaja'),f=>'No pudimos enviar la postulación en este momento. Envía tus datos a <a href="mailto:feliperosalesabogado@gmail.com?subject='+encodeURIComponent('Postulación - Trabaja con nosotros')+'">feliperosalesabogado@gmail.com</a>.');
 }
 </script>
