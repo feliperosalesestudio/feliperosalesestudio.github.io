@@ -97,11 +97,41 @@
   textarea{min-height:130px;resize:vertical}
   form .btn{background:var(--primario);color:#fff;justify-self:start}
   footer{background:var(--primario);color:#fff;text-align:center;padding:26px;font-size:.9rem;opacity:.95}
-  .wsp{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:4px;background:var(--acento);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
-  .wsp svg{width:28px;height:28px;fill:#fff}
-  .llamar{position:fixed;right:22px;bottom:88px;width:56px;height:56px;border-radius:4px;background:var(--acento);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
-  .llamar svg{width:26px;height:26px;fill:#fff}
+  .wsp{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:var(--primario);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
+  .wsp svg{width:28px;height:28px;fill:var(--acento)}
+  .llamar{position:fixed;right:22px;bottom:88px;width:56px;height:56px;border-radius:50%;background:var(--primario);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
+  .llamar svg{width:26px;height:26px;fill:var(--acento)}
   @media(max-width:720px){nav{display:none}.contacto{grid-template-columns:1fr}.btn-borde{margin:12px 0 0}.wsp,.llamar{right:16px}.wsp{bottom:16px}.llamar{bottom:80px}}
+
+  /* Animaciones y detalles */
+  nav a{position:relative;padding:6px 0}
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  nav a:hover::after,nav a.activo::after{transform:scaleX(1)}
+  nav a.activo{color:var(--acento);opacity:1}
+  .hero{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 70px));padding-bottom:150px}
+  .marca i{transform-origin:top;animation:barra .6s .15s cubic-bezier(.65,0,.35,1) both}
+  .marca strong{animation:wipe 1s .55s cubic-bezier(.65,0,.35,1) both}
+  .marca small{animation:aparece .9s 1.25s ease-out both}
+  .hero p{animation:sube .9s 1.45s ease-out both}
+  @keyframes barra{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2% 0 0)}}
+  @keyframes aparece{from{opacity:0;letter-spacing:.2em}to{opacity:1}}
+  @keyframes sube{from{opacity:0;transform:translateY(10px)}to{opacity:.9;transform:none}}
+  .cinta{overflow:hidden;white-space:nowrap;padding:30px 0 6px;margin-top:-40px}
+  .cinta div{display:inline-flex;align-items:center;animation:corre 70s linear infinite}
+  .cinta span{font-size:clamp(1.9rem,4.6vw,3.4rem);font-weight:500;letter-spacing:.04em;color:var(--primario);line-height:1.1;display:inline-flex;align-items:center}
+  .cinta span::after{content:"";width:.16em;height:.16em;background:var(--acento);margin:0 .9em;flex:none}
+  .cinta span.c{color:var(--acento)}
+  .cinta span.o{font-weight:300;color:#8995a2}
+  @keyframes corre{to{transform:translateX(-50%)}}
+  .revela{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s ease-out}
+  .revela.visto{opacity:1;transform:none}
+  header{transition:box-shadow .3s}
+  header.sombra{box-shadow:0 2px 18px rgba(0,0,0,.18)}
+  .card{transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(13,42,62,.08)}
+  .foto{border-radius:12px}
+  @media(prefers-reduced-motion:reduce){.marca i,.marca strong,.marca small,.hero p,.cinta div{animation:none}.card{transition:none}.revela{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -114,10 +144,12 @@
 
 <section class="hero">
   <div class="wrap">
-    <h1 class="marca"><i></i><span><strong>ROSALES</strong><small><span>A</span><span>b</span><span>o</span><span>g</span><span>a</span><span>d</span><span>o</span><span>s</span></small></span></h1>
+    <h1 class="marca" aria-label="ROSALES Abogados"><i></i><span aria-hidden="true"><strong>ROSALES</strong><small><span>A</span><span>b</span><span>o</span><span>g</span><span>a</span><span>d</span><span>o</span><span>s</span></small></span></h1>
     <p>Abogado en Viña del Mar y Valparaíso. Derecho Penal y Derecho de Familia, con asesoría y representación cercana y directa.</p>
   </div>
 </section>
+
+<div class="cinta" aria-hidden="true"><div><span>DERECHO PENAL</span><span class="o">VIÑA DEL MAR</span><span class="c">DERECHO DE FAMILIA</span><span class="o">VALPARAÍSO</span><span>DERECHO PENAL</span><span class="o">VIÑA DEL MAR</span><span class="c">DERECHO DE FAMILIA</span><span class="o">VALPARAÍSO</span></div></div>
 
 <section id="areas">
   <div class="wrap">
@@ -251,6 +283,18 @@
   });
   document.getElementById('abrir-trabaja').addEventListener('click',function(){const f=document.getElementById('f-trabaja');f.hidden=false;this.hidden=true;this.setAttribute('aria-expanded','true');f.querySelector('input[name=Nombre]').focus();});
   enviar(document.getElementById('f-trabaja'),f=>'No pudimos enviar la postulación en este momento. Envía tus datos a <a href="mailto:feliperosalesabogado@gmail.com?subject='+encodeURIComponent('Postulación - Trabaja con nosotros')+'">feliperosalesabogado@gmail.com</a>.');
+}
+</script>
+<script>
+{
+  const q=document.querySelectorAll('.card,.sobre,.contacto,#trabaja .intro');
+  q.forEach(e=>e.classList.add('revela'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target);}}),{threshold:.15});
+  q.forEach(e=>io.observe(e));
+  const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('sombra',scrollY>10),{passive:true});
+  const links=[...document.querySelectorAll('nav a')];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('activo',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+  ['areas','sobre','contacto','trabaja'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el);});
 }
 </script>
 </body>
