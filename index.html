@@ -133,6 +133,19 @@
   .foto{border-radius:12px}
   @media(prefers-reduced-motion:reduce){.marca i,.marca strong,.marca small,.hero p,.cinta div{animation:none}.card{transition:none}.revela{opacity:1;transform:none;transition:none}}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18643017678"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18643017678');
+  // Cuenta como conversión cada clic en "Llamar" o "WhatsApp"
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+    if (a) gtag('event', 'conversion', {'send_to': 'AW-18643017678/EYCLCL3GmdYdEM6_17lF', 'value': 1.0, 'currency': 'CLP'});
+  });
+</script>
 </head>
 <body>
 <header>
